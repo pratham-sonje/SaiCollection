@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sai Collection — Luxury Men's Fashion & Atelier</title>
+    <meta
+      name="description"
+      content="Sai Collection — Premium men's fashion house in Malegaon (Nashik). Discover tailored formal shirts, luxury blazers, trousers, casual wear, and signature ethnic couture."
+    />
+    <meta name="theme-color" content="#111111" />
+    <meta
+      property="og:title"
+      content="Sai Collection — Dress Beyond Ordinary"
+    />
+    <meta
+      property="og:description"
+      content="Curated contemporary menswear crafted with impeccable silhouettes, fine fabrics, and timeless elegance."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flicker on initial load -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("sai_collection_theme");
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- GitHub Pages SPA route restoration -->
+    <script>
+      (function (l) {
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash,
+          );
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#C6A46C]/30 selection:text-current">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
