@@ -16,6 +16,7 @@ import {
 import { useStore } from "../context/StoreContext";
 import { assetUrl } from "../utils/assetUrl";
 import ProductCard from "../components/ProductCard";
+import StoreLocationMap from "../components/StoreLocationMap";
 
 export default function HomePage() {
   const { products, categories, storeSettings, showToast } = useStore();
@@ -391,41 +392,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Newsletter */}
-      {/* <section className="py-12 sm:py-16 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45">
-        <div className="max-w-lg mx-auto px-4 text-center space-y-3">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A46C] font-semibold">
-            Newsletter
-          </p>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold">
-            Get New Collection Alerts
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-            Be the first to know about fresh arrivals and seasonal festive
-            offers.
-          </p>
-
-          <form
-            onSubmit={handleNewsletter}
-            className="pt-3 flex flex-col sm:flex-row gap-2.5"
-          >
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              aria-label="Email address"
-              className="flex-1 px-4 py-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[#C6A46C]"
-            />
-            <button
-              type="submit"
-              className="px-6 py-3 rounded-lg bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] text-xs uppercase tracking-[0.18em] font-semibold hover:opacity-90 transition-opacity"
-            >
-              Subscribe
-            </button>
-          </form>
-        </div>
-      </section> */}
+      {/* 8. Store Location Map & Address */}
+      <StoreLocationMap />
     </div>
   );
 }
