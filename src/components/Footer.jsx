@@ -118,10 +118,17 @@ export default function Footer() {
               Flagship Showroom
             </h3>
             <div className="space-y-3 text-sm text-white/75">
-              <p className="flex items-start gap-2.5">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${storeSettings.brandName}, ${storeSettings.address}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2.5 hover:text-[#C6A46C] transition-colors"
+              >
                 <MapPin className="w-4 h-4 text-[#C6A46C] shrink-0 mt-1" />
                 <span>{storeSettings.address}</span>
-              </p>
+              </a>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C6A46C] shrink-0" />
                 <a href={`tel:+91${storeSettings.callNumber}`} className="hover:text-[#C6A46C]">

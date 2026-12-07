@@ -14,6 +14,10 @@ export const BRAND_CONFIG = {
   standardShippingFee: 149,
   address: "College Stop, Gilankar Nagar, Malegaon (Nashik), Maharashtra",
   shortAddress: "Gilankar Nagar, Malegaon (Nashik)",
+  mapQuery:
+    "Sai Collection, College Stop, Gilankar Nagar, Malegaon, Nashik, Maharashtra",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=College+Stop,+Gilankar+Nagar,+Malegaon,+Nashik,+Maharashtra",
   hours: "Mon – Sun: 10:30 AM – 9:30 PM",
   email: "atelier@saicollection.in",
   instagramHandle: "saicollection2014",

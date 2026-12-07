@@ -1,31 +1,31 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ThemeProvider } from './context/ThemeContext';
-import { StoreProvider } from './context/StoreContext';
-import { AdminAuthProvider } from './context/AdminAuthContext';
-import AnnouncementBar from './components/AnnouncementBar';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import QuickViewModal from './components/QuickViewModal';
-import SearchOverlay from './components/SearchOverlay';
-import Toast from './components/Toast';
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ThemeProvider } from "./context/ThemeContext";
+import { StoreProvider } from "./context/StoreContext";
+import { AdminAuthProvider } from "./context/AdminAuthContext";
+import AnnouncementBar from "./components/AnnouncementBar";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import QuickViewModal from "./components/QuickViewModal";
+import SearchOverlay from "./components/SearchOverlay";
+import Toast from "./components/Toast";
 
-import HomePage from './pages/HomePage';
-import ShopPage from './pages/ShopPage';
-import ProductDetailPage from './pages/ProductDetailPage';
-import CartPage from './pages/CartPage';
-import WishlistPage from './pages/WishlistPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import NotFoundPage from './pages/NotFoundPage';
-import AdminLoginPage from './pages/admin/AdminLoginPage';
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import HomePage from "./pages/HomePage";
+import ShopPage from "./pages/ShopPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
+import CartPage from "./pages/CartPage";
+import WishlistPage from "./pages/WishlistPage";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
   return null;
 }
@@ -147,7 +147,7 @@ export default function App() {
               <main className="flex-1">
                 <AnimatedRoutes />
               </main>
-              <Footer />
+              {/* <Footer /> */}
               <QuickViewModal />
               <SearchOverlay />
               <Toast />

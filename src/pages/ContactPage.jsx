@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { BRAND_CONFIG } from "../config/brand";
 import { useStore } from "../context/StoreContext";
+import StoreLocationMap from "../components/StoreLocationMap";
 
 export default function ContactPage() {
   const { showToast } = useStore();
@@ -207,6 +208,11 @@ export default function ContactPage() {
             </button>
           </form>
         </div>
+      </div>
+
+      {/* Store Map Embed */}
+      <div className="mt-14">
+        <StoreLocationMap />
       </div>
     </div>
   );
