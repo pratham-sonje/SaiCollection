@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T18:16:55.706Z",
+  "syncedAt": "2026-12-12T18:22:37.528Z",
   "categories": [
     {
       "_id": "6b1d87d2b41a3a40cf8a9404",
@@ -46,7 +46,7 @@
       "name": "Linen Pant",
       "slug": "linen-pant",
       "subtitle": "Full Linen Pant",
-      "image": "images/hero-model.jpg",
+      "image": "images/catalog/linen-pant/prod-1797099752486-19972.jpeg",
       "isActive": true
     }
   ],

@@ -385,19 +385,30 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
-          {INSTAGRAM_GALLERY.map((post) => (
+          {(displayCategories.length > 0
+            ? displayCategories
+            : INSTAGRAM_GALLERY.map((post) => ({
+                id: post.id,
+                name: post.caption,
+                image: post.image,
+              }))
+          ).map((item) => (
             <a
-              key={post.id}
+              key={item.id}
               href={`https://instagram.com/${storeSettings.instagramHandle}`}
               target="_blank"
               rel="noreferrer"
               className="group aspect-[3/4] rounded-xl overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-subtle)]"
             >
               <img
-                src={assetUrl(post.image)}
-                alt={post.caption}
+                src={assetUrl(item.image || "images/hero-model.jpg")}
+                alt={item.name}
                 loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = assetUrl("images/hero-model.jpg");
+                }}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
               />
             </a>
           ))}
