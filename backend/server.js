@@ -6,6 +6,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import { connectDB } from "./config/db.js";
+import { syncLocalCatalog } from "./utils/syncCatalogSnapshot.js";
 import authRoutes from "./routes/authRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
@@ -73,6 +74,9 @@ app.use((err, req, res, next) => {
 
 connectDB()
   .then(() => {
+    syncLocalCatalog().catch((err) =>
+      console.warn("Initial local snapshot sync skipped:", err.message)
+    );
     app.listen(PORT, () => {
       console.log(`Sai Collection API listening on port ${PORT}`);
     });

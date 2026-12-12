@@ -1,6 +1,7 @@
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
 import { removeStoredImage } from './uploadController.js';
+import { syncLocalCatalog } from '../utils/syncCatalogSnapshot.js';
 
 const DEFAULT_CATEGORY_IMAGE = 'images/hero-model.jpg';
 
@@ -85,6 +86,7 @@ export async function createCategory(req, res) {
       sortOrder: Number(sortOrder) || 0,
     });
 
+    await syncLocalCatalog();
     res.status(201).json({ category });
   } catch (err) {
     res.status(500).json({ message: 'Failed to create category.' });
@@ -135,6 +137,7 @@ export async function updateCategory(req, res) {
       { $set: { categoryName: category.name } }
     );
 
+    await syncLocalCatalog();
     res.json({ category });
   } catch (err) {
     res.status(500).json({ message: 'Failed to update category.' });
@@ -171,6 +174,7 @@ export async function deleteCategory(req, res) {
     }
 
     await Category.findByIdAndDelete(id);
+    await syncLocalCatalog();
     res.json({
       message:
         linkedCount > 0

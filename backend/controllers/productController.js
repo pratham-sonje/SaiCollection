@@ -1,6 +1,7 @@
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
 import { removeStoredImage } from './uploadController.js';
+import { syncLocalCatalog } from '../utils/syncCatalogSnapshot.js';
 
 function toSlug(name) {
   return (
@@ -204,6 +205,7 @@ export async function createProduct(req, res) {
     });
 
     const populated = await product.populate('category', 'name slug');
+    await syncLocalCatalog();
     res.status(201).json({ product: populated });
   } catch (err) {
     console.error('createProduct error:', err);
@@ -270,6 +272,7 @@ export async function updateProduct(req, res) {
     }
 
     const populated = await product.populate('category', 'name slug');
+    await syncLocalCatalog();
     res.json({ product: populated });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Failed to update product.' });
@@ -284,6 +287,7 @@ export async function deleteProduct(req, res) {
       return res.status(404).json({ message: 'Product not found.' });
     }
     await Promise.all((deleted.images || []).map(removeStoredImage));
+    await syncLocalCatalog();
     res.json({ message: 'Product and its images deleted permanently.' });
   } catch (err) {
     res.status(500).json({ message: 'Failed to delete product.' });

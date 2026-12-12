@@ -58,6 +58,12 @@ export default function ProductDetailPage() {
     setSelectedColor(localMatch?.colors?.[0]?.name || '');
     setQuantity(1);
 
+    if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
+      return () => {
+        cancelled = true;
+      };
+    }
+
     apiRequest(`/products/${id}`)
       .then((res) => {
         if (!cancelled && res.product) {

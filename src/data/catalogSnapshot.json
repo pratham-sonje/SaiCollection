@@ -1,0 +1,368 @@
+{
+  "syncedAt": "2026-12-12T18:16:55.706Z",
+  "categories": [
+    {
+      "_id": "6b1d87d2b41a3a40cf8a9404",
+      "name": "Boxy Fit Shirts",
+      "slug": "boxy-fit-shirts",
+      "subtitle": "Boxy Fit Shirts",
+      "image": "images/catalog/boxy-fit-shirts/prod-1797097424373-67595.jpeg",
+      "isActive": true
+    },
+    {
+      "_id": "6b16e40ad0330de196c38b9a",
+      "name": "Casual Shirts",
+      "slug": "casual-shirts",
+      "subtitle": "Linen & Everyday Weaves",
+      "image": "images/prod-linen-shirt.jpg",
+      "isActive": true
+    },
+    {
+      "_id": "6b1d85ffb41a3a40cf8a93b9",
+      "name": "Corean Jackets",
+      "slug": "corean-jackets",
+      "subtitle": "Corean Jackets",
+      "image": "images/catalog/corean-jackets/prod-1797096956019-99044.jpeg",
+      "isActive": true
+    },
+    {
+      "_id": "6b1d84d8b41a3a40cf8a9360",
+      "name": "Corean Jeans",
+      "slug": "corean-jeans",
+      "subtitle": "Corean Jeans",
+      "image": "images/catalog/corean-jeans/prod-1797096661306-24567.jpeg",
+      "isActive": true
+    },
+    {
+      "_id": "6b1d8872b41a3a40cf8a9427",
+      "name": "Corean T-Shirts",
+      "slug": "corean-t-shirts",
+      "subtitle": "Corean T-Shirts",
+      "image": "images/catalog/corean-t-shirts/prod-1797097584142-23369.jpeg",
+      "isActive": true
+    },
+    {
+      "_id": "6b1d7d10b35503937f4f219a",
+      "name": "Linen Pant",
+      "slug": "linen-pant",
+      "subtitle": "Full Linen Pant",
+      "image": "images/hero-model.jpg",
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "_id": "6b1d88b1b41a3a40cf8a9439",
+      "productCode": "PRODGO8182",
+      "name": "Corean T-Shirt",
+      "slug": "corean-t-shirt-762",
+      "description": "Corean T-Shirt — Premium Menswear",
+      "category": {
+        "_id": "6b1d8872b41a3a40cf8a9427",
+        "name": "Corean T-Shirts",
+        "slug": "corean-t-shirts"
+      },
+      "categoryName": "Corean T-Shirts",
+      "originalPrice": 899,
+      "discountPrice": 699,
+      "discountPercentage": 22,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [],
+      "images": [
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610868-52730.jpeg",
+          "publicId": "",
+          "isMain": true
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610871-28171.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610872-10377.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610873-16962.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610874-7082.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610875-58532.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610876-47843.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-t-shirts/prod-1797097610878-75993.jpeg",
+          "publicId": "",
+          "isMain": false
+        }
+      ],
+      "fabric": "100% Combed Cotton",
+      "fit": "Tailored Fit",
+      "care": "Gentle wash or dry clean.",
+      "isAvailable": true,
+      "isActive": true,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isTrending": false,
+      "popularity": 50
+    },
+    {
+      "_id": "6b1d8802b41a3a40cf8a9415",
+      "productCode": "PRODQ2K279",
+      "name": "Boxy FIt Shirt",
+      "slug": "boxy-fit-shirt-864",
+      "description": "Boxy FIt Shirt — Premium Menswear",
+      "category": {
+        "_id": "6b1d87d2b41a3a40cf8a9404",
+        "name": "Boxy Fit Shirts",
+        "slug": "boxy-fit-shirts"
+      },
+      "categoryName": "Boxy Fit Shirts",
+      "originalPrice": 1199,
+      "discountPrice": 899,
+      "discountPercentage": 25,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [],
+      "images": [
+        {
+          "url": "images/catalog/boxy-fit-shirts/prod-1797097446405-52066.jpeg",
+          "publicId": "",
+          "isMain": true
+        },
+        {
+          "url": "images/catalog/boxy-fit-shirts/prod-1797097446406-80923.jpeg",
+          "publicId": "",
+          "isMain": false
+        }
+      ],
+      "fabric": "100% Combed Cotton",
+      "fit": "Tailored Fit",
+      "care": "Gentle wash or dry clean.",
+      "isAvailable": true,
+      "isActive": true,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isTrending": false,
+      "popularity": 50
+    },
+    {
+      "_id": "6b1d86c7b41a3a40cf8a93ca",
+      "productCode": "PRODYXQ191",
+      "name": "Corean Jackets",
+      "slug": "corean-jackets-142",
+      "description": "Corean Jackets — Premium Menswear",
+      "category": {
+        "_id": "6b1d85ffb41a3a40cf8a93b9",
+        "name": "Corean Jackets",
+        "slug": "corean-jackets"
+      },
+      "categoryName": "Corean Jackets",
+      "originalPrice": 1199,
+      "discountPrice": 699,
+      "discountPercentage": 42,
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "colors": [],
+      "images": [
+        {
+          "url": "images/catalog/corean-jackets/prod-1797097063367-72704.jpeg",
+          "publicId": "",
+          "isMain": true
+        },
+        {
+          "url": "images/catalog/corean-jackets/prod-1797097063371-39367.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-jackets/prod-1797097063373-65902.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-jackets/prod-1797097063377-90180.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-jackets/prod-1797097063378-47913.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/corean-jackets/prod-1797097063380-92379.jpeg",
+          "publicId": "",
+          "isMain": false
+        }
+      ],
+      "fabric": "100% Combed Cotton",
+      "fit": "Tailored Fit",
+      "care": "Gentle wash or dry clean.",
+      "isAvailable": true,
+      "isActive": true,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isTrending": false,
+      "popularity": 50
+    },
+    {
+      "_id": "6b1d4fb7b35503937f4f2135",
+      "productCode": "PRODU7B349",
+      "name": "Premium Linen Pant",
+      "slug": "premium-night-pant-643",
+      "description": "Premium Linen Pant — Premium Menswear",
+      "category": {
+        "_id": "6b1d7d10b35503937f4f219a",
+        "name": "Linen Pant",
+        "slug": "linen-pant"
+      },
+      "categoryName": "Linen Pant",
+      "originalPrice": 3199,
+      "discountPrice": 749,
+      "discountPercentage": 77,
+      "sizes": [
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [],
+      "images": [
+        {
+          "url": "images/catalog/linen-pant/prod-1797094721064-57376.jpeg",
+          "publicId": "",
+          "isMain": true
+        },
+        {
+          "url": "images/catalog/linen-pant/prod-1797094721066-87053.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/linen-pant/prod-1797094721071-94199.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/linen-pant/prod-1797094721078-63711.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/linen-pant/prod-1797094721080-69552.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/linen-pant/prod-1797094721082-77675.jpeg",
+          "publicId": "",
+          "isMain": false
+        },
+        {
+          "url": "images/catalog/linen-pant/prod-1797094727731-70554.jpeg",
+          "publicId": "",
+          "isMain": false
+        }
+      ],
+      "fabric": "100% Combed Cotton",
+      "fit": "Tailored Fit",
+      "care": "Gentle wash or dry clean.",
+      "isAvailable": true,
+      "isActive": true,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isTrending": false,
+      "popularity": 50
+    },
+    {
+      "_id": "6b16e40a95a8463a2599eb6c",
+      "productCode": "PROD002",
+      "name": "Sand Pure Linen Casual Shirt",
+      "slug": "sand-pure-linen-casual-shirt",
+      "description": "Enzyme-washed pure flax linen shirt that stays cool and airy throughout warm afternoons.",
+      "category": {
+        "_id": "6b16e40ad0330de196c38b9a",
+        "name": "Casual Shirts",
+        "slug": "casual-shirts"
+      },
+      "categoryName": "Casual Shirts",
+      "originalPrice": 2799,
+      "discountPrice": 2199,
+      "discountPercentage": 21,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "Warm Sand",
+          "hex": "#D4C3AA"
+        },
+        {
+          "name": "Sage Olive",
+          "hex": "#5D6654"
+        }
+      ],
+      "images": [
+        {
+          "url": "images/prod-linen-shirt.jpg",
+          "publicId": "",
+          "isMain": true
+        }
+      ],
+      "fabric": "Premium Combed Cotton Blend",
+      "fit": "Tailored Fit",
+      "care": "Gentle wash or dry clean.",
+      "isAvailable": true,
+      "isActive": true,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "isTrending": false,
+      "popularity": 91
+    }
+  ],
+  "settings": {
+    "brandName": "Sai Collection",
+    "tagline": "Tailored for Every Moment.",
+    "whatsappNumber": "918483057180",
+    "callNumber": "84830057180",
+    "email": "saicollection2014@gmail.com",
+    "address": "College Stop, Gilankar Nagar, Malegaon (Nashik), Maharashtra",
+    "instagramHandle": "saicollection2014",
+    "announcementText": "NEW SEASON COLLECTION IN-STORE & ONLINE — ORDER DIRECTLY ON WHATSAPP"
+  }
+}

@@ -1,4 +1,5 @@
 import Settings from '../models/Settings.js';
+import { syncLocalCatalog } from '../utils/syncCatalogSnapshot.js';
 
 export async function getPublicSettings(req, res) {
   try {
@@ -47,6 +48,7 @@ export async function updateSettings(req, res) {
     }
 
     await settings.save();
+    await syncLocalCatalog();
     res.json({ settings });
   } catch (err) {
     res.status(500).json({ message: 'Failed to save store settings.' });

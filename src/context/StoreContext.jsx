@@ -1,8 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { BRAND_CONFIG } from '../config/brand';
+import catalogSnapshot from '../data/catalogSnapshot.json';
 import { CATEGORIES as FALLBACK_CATEGORIES, PRODUCTS as FALLBACK_PRODUCTS } from '../data/products';
 import { apiRequest } from '../services/api';
 import { normalizeCategory, normalizeProduct, sortCategoriesAscending } from '../utils/normalizeProduct';
+
+const ALL_MENSWEAR_CATEGORY = {
+  id: 'all',
+  name: 'All Menswear',
+  slug: 'all',
+  subtitle: 'Complete Wardrobe',
+  image: 'images/hero-model.jpg',
+};
+
+const HAS_SYNCED_SNAPSHOT = Boolean(catalogSnapshot?.syncedAt);
+const IS_STATIC_PROD = import.meta.env.PROD && !import.meta.env.VITE_API_URL;
 
 const StoreContext = createContext(null);
 const CART_KEY = 'sai_collection_cart_v2';
@@ -18,13 +30,26 @@ function readStorage(key, fallback) {
 }
 
 export function StoreProvider({ children }) {
-  const [products, setProducts] = useState(() =>
-    FALLBACK_PRODUCTS.map(normalizeProduct)
-  );
-  const [categories, setCategories] = useState(() =>
-    sortCategoriesAscending(FALLBACK_CATEGORIES.map(normalizeCategory))
-  );
-  const [storeSettings, setStoreSettings] = useState({
+  const [products, setProducts] = useState(() => {
+    const source = HAS_SYNCED_SNAPSHOT
+      ? catalogSnapshot.products || []
+      : FALLBACK_PRODUCTS;
+    return source.map(normalizeProduct);
+  });
+  const [categories, setCategories] = useState(() => {
+    if (
+      HAS_SYNCED_SNAPSHOT &&
+      Array.isArray(catalogSnapshot.categories) &&
+      catalogSnapshot.categories.length > 0
+    ) {
+      return sortCategoriesAscending([
+        normalizeCategory(ALL_MENSWEAR_CATEGORY),
+        ...catalogSnapshot.categories.map(normalizeCategory),
+      ]);
+    }
+    return sortCategoriesAscending(FALLBACK_CATEGORIES.map(normalizeCategory));
+  });
+  const [storeSettings, setStoreSettings] = useState(() => ({
     brandName: BRAND_CONFIG.brandName,
     tagline: BRAND_CONFIG.tagline,
     whatsappNumber: `91${BRAND_CONFIG.whatsappNumber}`,
@@ -33,8 +58,9 @@ export function StoreProvider({ children }) {
     address: BRAND_CONFIG.address,
     instagramHandle: BRAND_CONFIG.instagramHandle,
     announcementText: BRAND_CONFIG.announcements[0],
-  });
-  const [catalogLoading, setCatalogLoading] = useState(true);
+    ...(catalogSnapshot?.settings || {}),
+  }));
+  const [catalogLoading, setCatalogLoading] = useState(!IS_STATIC_PROD);
   const [backendConnected, setBackendConnected] = useState(false);
 
   const [cart, setCart] = useState(() => readStorage(CART_KEY, []));
@@ -44,6 +70,12 @@ export function StoreProvider({ children }) {
   const [toast, setToast] = useState(null);
 
   const refreshCatalog = useCallback(async () => {
+    if (IS_STATIC_PROD) {
+      setBackendConnected(false);
+      setCatalogLoading(false);
+      return;
+    }
+
     try {
       const [prodRes, catRes, setRes] = await Promise.all([
         apiRequest('/products'),
@@ -61,13 +93,7 @@ export function StoreProvider({ children }) {
         const normalizedCats = catRes.categories.map(normalizeCategory);
         setCategories(
           sortCategoriesAscending([
-            normalizeCategory({
-              id: 'all',
-              name: 'All Menswear',
-              slug: 'all',
-              subtitle: 'Complete Wardrobe',
-              image: 'images/hero-model.jpg',
-            }),
+            normalizeCategory(ALL_MENSWEAR_CATEGORY),
             ...normalizedCats,
           ])
         );
