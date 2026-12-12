@@ -98,7 +98,21 @@ export function normalizeCategory(raw) {
     name: raw.name,
     slug: raw.slug || raw.id,
     subtitle: raw.subtitle || '',
-    image: raw.image || 'images/hero-model.jpg',
+    image:
+      raw.image && String(raw.image).trim()
+        ? String(raw.image).trim()
+        : 'images/hero-model.jpg',
+    imagePublicId: raw.imagePublicId || '',
     isActive: raw.isActive !== undefined ? Boolean(raw.isActive) : true,
   };
+}
+
+export function sortCategoriesAscending(list = []) {
+  return [...list].sort((a, b) => {
+    if (a?.slug === 'all') return -1;
+    if (b?.slug === 'all') return 1;
+    return (a?.name || '').localeCompare(b?.name || '', undefined, {
+      sensitivity: 'base',
+    });
+  });
 }

@@ -1,5 +1,12 @@
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
+import { removeStoredImage } from './uploadController.js';
+
+const DEFAULT_CATEGORY_IMAGE = 'images/hero-model.jpg';
+
+function isStoredUploadUrl(url = '') {
+  return typeof url === 'string' && (url.startsWith('http://') || url.startsWith('https://') || url.includes('/uploads/'));
+}
 
 function toSlug(name) {
   return name
@@ -45,7 +52,13 @@ export async function getAdminCategories(req, res) {
 
 export async function createCategory(req, res) {
   try {
-    const { name, subtitle = '', image = 'images/hero-model.jpg', sortOrder = 0 } = req.body;
+    const {
+      name,
+      subtitle = '',
+      image = DEFAULT_CATEGORY_IMAGE,
+      imagePublicId = '',
+      sortOrder = 0,
+    } = req.body;
     if (!name || !name.trim()) {
       return res.status(400).json({ message: 'Category name is required.' });
     }
@@ -56,11 +69,19 @@ export async function createCategory(req, res) {
       return res.status(409).json({ message: 'A category with this name already exists.' });
     }
 
+    const resolvedImage =
+      typeof image === 'string' && image.trim() ? image.trim() : DEFAULT_CATEGORY_IMAGE;
+    const resolvedPublicId =
+      resolvedImage === DEFAULT_CATEGORY_IMAGE || typeof imagePublicId !== 'string'
+        ? ''
+        : imagePublicId.trim();
+
     const category = await Category.create({
       name: name.trim(),
       slug,
       subtitle: subtitle.trim(),
-      image,
+      image: resolvedImage,
+      imagePublicId: resolvedPublicId,
       sortOrder: Number(sortOrder) || 0,
     });
 
@@ -73,7 +94,7 @@ export async function createCategory(req, res) {
 export async function updateCategory(req, res) {
   try {
     const { id } = req.params;
-    const { name, subtitle, image, sortOrder, isActive } = req.body;
+    const { name, subtitle, image, imagePublicId, sortOrder, isActive } = req.body;
 
     const category = await Category.findById(id);
     if (!category) {
@@ -85,7 +106,25 @@ export async function updateCategory(req, res) {
       category.slug = toSlug(name);
     }
     if (subtitle !== undefined) category.subtitle = subtitle.trim();
-    if (image !== undefined) category.image = image;
+    if (image !== undefined) {
+      const nextImage =
+        typeof image === 'string' && image.trim() ? image.trim() : DEFAULT_CATEGORY_IMAGE;
+      const previousImage = category.image;
+      const previousPublicId = category.imagePublicId || '';
+
+      if (previousImage && previousImage !== nextImage && isStoredUploadUrl(previousImage)) {
+        await removeStoredImage({ url: previousImage, publicId: previousPublicId });
+      }
+
+      category.image = nextImage;
+      if (nextImage === DEFAULT_CATEGORY_IMAGE) {
+        category.imagePublicId = '';
+      } else if (typeof imagePublicId === 'string') {
+        category.imagePublicId = imagePublicId.trim();
+      } else if (previousImage !== nextImage) {
+        category.imagePublicId = '';
+      }
+    }
     if (sortOrder !== undefined) category.sortOrder = Number(sortOrder);
     if (isActive !== undefined) category.isActive = Boolean(isActive);
 
@@ -125,6 +164,10 @@ export async function deleteCategory(req, res) {
         { category: id },
         { $set: { category: null, categoryName: 'Uncategorized', isActive: false } }
       );
+    }
+
+    if (isStoredUploadUrl(category.image)) {
+      await removeStoredImage({ url: category.image, publicId: category.imagePublicId || '' });
     }
 
     await Category.findByIdAndDelete(id);

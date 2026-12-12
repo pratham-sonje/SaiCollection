@@ -23,12 +23,20 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState("all");
   const [email, setEmail] = useState("");
 
-  const displayCategories = categories.filter(
-    (c) => c.slug !== "all" && c.slug !== "new-arrivals",
+  const displayCategories = useMemo(
+    () =>
+      categories
+        .filter((c) => c.slug !== "all" && c.slug !== "new-arrivals")
+        .sort((a, b) =>
+          (a.name || "").localeCompare(b.name || "", undefined, {
+            sensitivity: "base",
+          }),
+        ),
+    [categories],
   );
-  const bestSellers = products
-    .filter((p) => p.isBestSeller && p.isActive)
-    .slice(0, 4);
+  // const bestSellers = products
+  //   .filter((p) => p.isBestSeller && p.isActive)
+  //   .slice(0, 4);
 
   const showcasedProducts = useMemo(() => {
     const active = products.filter((p) => p.isActive);
@@ -143,7 +151,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
-          {displayCategories.slice(0, 10).map((cat) => (
+          {displayCategories.map((cat) => (
             <Link
               key={cat.id}
               to={`/shop?category=${cat.slug}`}
@@ -151,9 +159,13 @@ export default function HomePage() {
             >
               <div className="aspect-[4/5] bg-[var(--bg-secondary)] overflow-hidden">
                 <img
-                  src={assetUrl(cat.image)}
+                  src={assetUrl(cat.image || "images/hero-model.jpg")}
                   alt={cat.name}
                   loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = assetUrl("images/hero-model.jpg");
+                  }}
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -192,7 +204,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
-            {categories.slice(0, 7).map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
@@ -217,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Shop by Occasion */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A46C] font-semibold">
             Style Guide
@@ -259,10 +271,10 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* 5. Best Sellers */}
-      <section className="py-12 sm:py-16 bg-[var(--bg-secondary)]/45 border-y border-[var(--border-subtle)]">
+      {/* <section className="py-12 sm:py-16 bg-[var(--bg-secondary)]/45 border-y border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
@@ -287,7 +299,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 6. Malegaon Flagship Store */}
       {/* <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -359,7 +371,7 @@ export default function HomePage() {
               {storeSettings.instagramHandle}
             </p>
             <h2 className="font-editorial text-2xl sm:text-3xl font-semibold mt-1">
-              From Our Instagram
+              Check Out Our Instagram
             </h2>
           </div>
           <a

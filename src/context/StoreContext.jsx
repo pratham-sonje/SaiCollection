@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { BRAND_CONFIG } from '../config/brand';
 import { CATEGORIES as FALLBACK_CATEGORIES, PRODUCTS as FALLBACK_PRODUCTS } from '../data/products';
 import { apiRequest } from '../services/api';
-import { normalizeCategory, normalizeProduct } from '../utils/normalizeProduct';
+import { normalizeCategory, normalizeProduct, sortCategoriesAscending } from '../utils/normalizeProduct';
 
 const StoreContext = createContext(null);
 const CART_KEY = 'sai_collection_cart_v2';
@@ -22,7 +22,7 @@ export function StoreProvider({ children }) {
     FALLBACK_PRODUCTS.map(normalizeProduct)
   );
   const [categories, setCategories] = useState(() =>
-    FALLBACK_CATEGORIES.map(normalizeCategory)
+    sortCategoriesAscending(FALLBACK_CATEGORIES.map(normalizeCategory))
   );
   const [storeSettings, setStoreSettings] = useState({
     brandName: BRAND_CONFIG.brandName,
@@ -59,16 +59,18 @@ export function StoreProvider({ children }) {
 
       if (Array.isArray(catRes.categories) && catRes.categories.length > 0) {
         const normalizedCats = catRes.categories.map(normalizeCategory);
-        setCategories([
-          normalizeCategory({
-            id: 'all',
-            name: 'All Menswear',
-            slug: 'all',
-            subtitle: 'Complete Wardrobe',
-            image: 'images/hero-model.jpg',
-          }),
-          ...normalizedCats,
-        ]);
+        setCategories(
+          sortCategoriesAscending([
+            normalizeCategory({
+              id: 'all',
+              name: 'All Menswear',
+              slug: 'all',
+              subtitle: 'Complete Wardrobe',
+              image: 'images/hero-model.jpg',
+            }),
+            ...normalizedCats,
+          ])
+        );
       }
 
       if (setRes.settings) {

@@ -24,6 +24,10 @@ const categorySchema = new mongoose.Schema(
       type: String,
       default: 'images/hero-model.jpg',
     },
+    imagePublicId: {
+      type: String,
+      default: '',
+    },
     sortOrder: {
       type: Number,
       default: 0,

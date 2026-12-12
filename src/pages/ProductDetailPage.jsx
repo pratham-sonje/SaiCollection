@@ -124,6 +124,7 @@ export default function ProductDetailPage() {
       product,
       selectedSize,
       selectedColor,
+      selectedImage: product.images?.[activeImgIdx] || product.images?.[0],
       quantity,
       whatsappNumber: storeSettings.whatsappNumber,
     });

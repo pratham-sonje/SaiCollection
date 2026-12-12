@@ -1,4 +1,25 @@
 import { BRAND_CONFIG, formatPrice } from '../config/brand';
+import { assetUrl } from './assetUrl';
+
+/**
+ * Resolves a product image (Cloudinary URL, backend /uploads URL, or relative public asset)
+ * into a full absolute URL suitable for sharing in WhatsApp messages.
+ */
+export function resolveWhatsAppImageUrl(rawImage) {
+  const src = typeof rawImage === 'object' && rawImage !== null ? rawImage.url : rawImage;
+  if (!src || typeof src !== 'string') return '';
+  const trimmed = src.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  try {
+    const resolved = assetUrl(trimmed);
+    return new URL(resolved, window.location.origin).href;
+  } catch {
+    return '';
+  }
+}
 
 /**
  * Formats phone number without spaces or special characters for wa.me links.
@@ -14,6 +35,7 @@ export function buildSingleProductWhatsAppUrl({
   product,
   selectedSize,
   selectedColor,
+  selectedImage,
   quantity = 1,
   whatsappNumber,
 }) {
@@ -26,6 +48,7 @@ export function buildSingleProductWhatsAppUrl({
       : Number(product.discountPercentage || 0);
   const totalAmount = unitFinal * quantity;
   const productUrl = `${window.location.origin}${import.meta.env.BASE_URL}product/${product.id}`;
+  const productImageUrl = resolveWhatsAppImageUrl(selectedImage || product.images?.[0]);
 
   const lines = [
     'Hello! I want to order the following product.',
@@ -48,7 +71,14 @@ export function buildSingleProductWhatsAppUrl({
     `Final Price: ${formatPrice(unitFinal)}`,
     `Total Amount: ${formatPrice(totalAmount)}`,
     '',
-    `Product Link: ${productUrl}`,
+    `Product Link: ${productUrl}`
+  );
+
+  if (productImageUrl) {
+    lines.push(`Product Image: ${productImageUrl}`);
+  }
+
+  lines.push(
     '',
     'Please confirm availability and delivery details.',
     '',
@@ -65,6 +95,7 @@ export function buildCartWhatsAppUrl({ cart, grandTotal, whatsappNumber }) {
   cart.forEach((item, index) => {
     const unitPrice = Number(item.price);
     const lineTotal = unitPrice * item.quantity;
+    const itemImageUrl = resolveWhatsAppImageUrl(item.image || item.images?.[0]);
     lines.push(`${index + 1}. ${item.name}`);
     lines.push(`   Size: ${item.size}`);
     if (item.color) {
@@ -74,6 +105,9 @@ export function buildCartWhatsAppUrl({ cart, grandTotal, whatsappNumber }) {
     lines.push(`   Price: ${formatPrice(unitPrice)} each`);
     if (item.quantity > 1) {
       lines.push(`   Total: ${formatPrice(lineTotal)}`);
+    }
+    if (itemImageUrl) {
+      lines.push(`   Image: ${itemImageUrl}`);
     }
     lines.push('');
   });

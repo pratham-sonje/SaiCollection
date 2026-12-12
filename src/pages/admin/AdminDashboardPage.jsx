@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -6,6 +6,7 @@ import {
   Eye,
   EyeOff,
   FolderKanban,
+  ImagePlus,
   LogOut,
   Package,
   Plus,
@@ -13,14 +14,20 @@ import {
   Settings,
   Store,
   Trash2,
+  UploadCloud,
+  X,
   XCircle,
 } from 'lucide-react';
 import { formatPrice } from '../../config/brand';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { useStore } from '../../context/StoreContext';
-import { apiRequest } from '../../services/api';
+import { apiRequest, uploadProductImages } from '../../services/api';
 import { assetUrl } from '../../utils/assetUrl';
+import { compressImageFile, isAllowedImageFile } from '../../utils/imageUpload';
+import { sortCategoriesAscending } from '../../utils/normalizeProduct';
 import AdminProductForm from './AdminProductForm';
+
+const DEFAULT_CATEGORY_IMAGE = 'images/hero-model.jpg';
 
 export default function AdminDashboardPage() {
   const { admin, authLoading, logout } = useAdminAuth();
@@ -45,7 +52,12 @@ export default function AdminDashboardPage() {
   // Category management state
   const [catName, setCatName] = useState('');
   const [catSubtitle, setCatSubtitle] = useState('');
+  const [catImage, setCatImage] = useState('');
+  const [catImagePublicId, setCatImagePublicId] = useState('');
+  const [catUploading, setCatUploading] = useState(false);
+  const [catUploadProgress, setCatUploadProgress] = useState(0);
   const [editingCat, setEditingCat] = useState(null);
+  const sessionCatUploadRef = useRef(null);
 
   // Settings form state
   const [settingsForm, setSettingsForm] = useState(storeSettings);
@@ -68,7 +80,7 @@ export default function AdminDashboardPage() {
       ]);
       setStats(dashRes.stats || {});
       setProducts(dashRes.products || []);
-      setCategories(catRes.categories || []);
+      setCategories(sortCategoriesAscending(catRes.categories || []));
       if (setRes.settings) setSettingsForm(setRes.settings);
     } catch (err) {
       showToast(err.message || 'Could not load dashboard data', 'info');
@@ -108,26 +120,104 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const cleanupUnsavedCatUpload = async () => {
+    const pending = sessionCatUploadRef.current;
+    if (!pending) return;
+    sessionCatUploadRef.current = null;
+    try {
+      await apiRequest('/upload', {
+        method: 'DELETE',
+        body: JSON.stringify({ url: pending.url, publicId: pending.publicId }),
+      });
+    } catch {
+      // Ignore cleanup failure in UI
+    }
+  };
+
+  const resetCategoryForm = async (discardUnsavedUpload = false) => {
+    if (discardUnsavedUpload) {
+      await cleanupUnsavedCatUpload();
+    } else {
+      sessionCatUploadRef.current = null;
+    }
+    setEditingCat(null);
+    setCatName('');
+    setCatSubtitle('');
+    setCatImage('');
+    setCatImagePublicId('');
+  };
+
+  const handleCategoryImageSelect = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!isAllowedImageFile(file)) {
+      showToast('Only JPG, JPEG, PNG, and WEBP images are supported.', 'info');
+      e.target.value = '';
+      return;
+    }
+
+    setCatUploading(true);
+    setCatUploadProgress(10);
+    try {
+      const compressed = await compressImageFile(file);
+      const res = await uploadProductImages([compressed], (pct) => setCatUploadProgress(pct));
+      const uploaded = res.images?.[0];
+      if (uploaded?.url) {
+        await cleanupUnsavedCatUpload();
+        sessionCatUploadRef.current = {
+          url: uploaded.url,
+          publicId: uploaded.publicId || '',
+        };
+        setCatImage(uploaded.url);
+        setCatImagePublicId(uploaded.publicId || '');
+        showToast('Category photo uploaded');
+      }
+    } catch (err) {
+      showToast(err.message || 'Category image upload failed', 'info');
+    } finally {
+      setCatUploading(false);
+      setCatUploadProgress(0);
+      e.target.value = '';
+    }
+  };
+
+  const handleRemoveCategoryImage = async () => {
+    await cleanupUnsavedCatUpload();
+    setCatImage('');
+    setCatImagePublicId('');
+    showToast('Category photo removed (will use default image)', 'info');
+  };
+
   const handleSaveCategory = async (e) => {
     e.preventDefault();
     if (!catName.trim()) return;
+    const finalImage = catImage.trim() || DEFAULT_CATEGORY_IMAGE;
+    const finalPublicId = finalImage === DEFAULT_CATEGORY_IMAGE ? '' : catImagePublicId;
     try {
       if (editingCat) {
         await apiRequest(`/categories/${editingCat._id}`, {
           method: 'PUT',
-          body: JSON.stringify({ name: catName, subtitle: catSubtitle }),
+          body: JSON.stringify({
+            name: catName,
+            subtitle: catSubtitle,
+            image: finalImage,
+            imagePublicId: finalPublicId,
+          }),
         });
         showToast('Category updated');
       } else {
         await apiRequest('/categories', {
           method: 'POST',
-          body: JSON.stringify({ name: catName, subtitle: catSubtitle }),
+          body: JSON.stringify({
+            name: catName,
+            subtitle: catSubtitle,
+            image: finalImage,
+            imagePublicId: finalPublicId,
+          }),
         });
         showToast('Category added');
       }
-      setCatName('');
-      setCatSubtitle('');
-      setEditingCat(null);
+      await resetCategoryForm(false);
       await Promise.all([loadDashboard(), refreshCatalog()]);
     } catch (err) {
       showToast(err.message || 'Could not save category', 'info');
@@ -144,6 +234,9 @@ export default function AdminDashboardPage() {
     try {
       const url = count > 0 ? `/categories/${cat._id}?force=true` : `/categories/${cat._id}`;
       const res = await apiRequest(url, { method: 'DELETE' });
+      if (editingCat?._id === cat._id) {
+        await resetCategoryForm(true);
+      }
       showToast(res.message || 'Category deleted');
       await Promise.all([loadDashboard(), refreshCatalog()]);
     } catch (err) {
@@ -514,21 +607,86 @@ export default function AdminDashboardPage() {
                 className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[#C6A46C]"
               />
             </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs uppercase tracking-[0.16em]">
+                  Category Photo (Optional)
+                </label>
+                <span className="text-[10px] text-[var(--text-muted)]">
+                  Uses default image if skipped
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4 p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)]">
+                <div className="w-16 h-20 rounded-lg overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-subtle)] shrink-0">
+                  <img
+                    src={assetUrl(catImage || DEFAULT_CATEGORY_IMAGE)}
+                    alt={catName || 'Category preview'}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = assetUrl(DEFAULT_CATEGORY_IMAGE);
+                    }}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-2">
+                  <p className="text-xs font-medium truncate">
+                    {catImage && catImage !== DEFAULT_CATEGORY_IMAGE
+                      ? 'Custom category photo'
+                      : 'Default store photo'}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] hover:border-[#C6A46C] text-xs font-medium cursor-pointer transition-colors">
+                      {catUploading ? (
+                        <>
+                          <UploadCloud className="w-3.5 h-3.5 text-[#C6A46C] animate-pulse" />
+                          <span>{catUploadProgress}%</span>
+                        </>
+                      ) : (
+                        <>
+                          <ImagePlus className="w-3.5 h-3.5 text-[#C6A46C]" />
+                          <span>{catImage && catImage !== DEFAULT_CATEGORY_IMAGE ? 'Change Photo' : 'Upload Photo'}</span>
+                        </>
+                      )}
+                      <input
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        onChange={handleCategoryImageSelect}
+                        disabled={catUploading}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {catImage && catImage !== DEFAULT_CATEGORY_IMAGE && (
+                      <button
+                        type="button"
+                        onClick={handleRemoveCategoryImage}
+                        disabled={catUploading}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-500/30 text-red-500 text-xs hover:bg-red-500/10 transition-colors"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div className="flex gap-2">
               <button
                 type="submit"
-                className="flex-1 py-3 rounded-xl bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] text-xs uppercase tracking-[0.18em] font-semibold"
+                disabled={catUploading}
+                className="flex-1 py-3 rounded-xl bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] text-xs uppercase tracking-[0.18em] font-semibold disabled:opacity-50"
               >
                 {editingCat ? 'Update Category' : 'Add Category'}
               </button>
               {editingCat && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setEditingCat(null);
-                    setCatName('');
-                    setCatSubtitle('');
-                  }}
+                  onClick={() => resetCategoryForm(true)}
                   className="px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-xs"
                 >
                   Cancel
@@ -543,22 +701,42 @@ export default function AdminDashboardPage() {
                 key={cat._id}
                 className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-4"
               >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold text-sm">{cat.name}</p>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--bg-secondary)] text-[var(--text-muted)]">
-                      {cat.productCount || 0} products
-                    </span>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-14 rounded-lg overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-subtle)] shrink-0">
+                    <img
+                      src={assetUrl(cat.image || DEFAULT_CATEGORY_IMAGE)}
+                      alt={cat.name}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = assetUrl(DEFAULT_CATEGORY_IMAGE);
+                      }}
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
-                  <p className="text-xs text-[var(--text-muted)]">{cat.subtitle || cat.slug}</p>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p className="font-semibold text-sm truncate">{cat.name}</p>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--bg-secondary)] text-[var(--text-muted)]">
+                        {cat.productCount || 0} products
+                      </span>
+                    </div>
+                    <p className="text-xs text-[var(--text-muted)] truncate">
+                      {cat.subtitle || cat.slug}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
+                      await cleanupUnsavedCatUpload();
                       setEditingCat(cat);
                       setCatName(cat.name);
                       setCatSubtitle(cat.subtitle || '');
+                      setCatImage(
+                        cat.image && cat.image !== DEFAULT_CATEGORY_IMAGE ? cat.image : ''
+                      );
+                      setCatImagePublicId(cat.imagePublicId || '');
                     }}
                     className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] text-xs"
                   >
