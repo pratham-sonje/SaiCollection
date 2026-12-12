@@ -17,11 +17,11 @@ export default function StoreLocationMap() {
     `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
-    <section className="py-12 sm:py-16 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45">
+    <section className="py-6 sm:py-16 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs">
           {/* Store Address & Contact Column */}
-          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-4">
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A46C] font-semibold">
                 Visit Our Store

@@ -132,19 +132,19 @@ export default function HomePage() {
       </section> */}
 
       {/* 2. Shop by Category */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A46C] font-semibold">
+      <section className="py-6 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-end justify-between gap-2 sm:gap-4 mb-4 sm:mb-8">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#C6A46C] font-semibold">
               Wardrobe Departments
             </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold mt-1">
+            <h2 className="font-editorial text-[22px] sm:text-4xl font-semibold mt-0.5 sm:mt-1 leading-tight">
               Shop by Category
             </h2>
           </div>
           <Link
             to="/shop"
-            className="text-xs uppercase tracking-[0.16em] font-semibold hover:text-[#C6A46C] transition-colors inline-flex items-center gap-1"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] font-semibold hover:text-[#C6A46C] transition-colors inline-flex items-center gap-1 whitespace-nowrap shrink-0"
           >
             All Categories <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -183,27 +183,27 @@ export default function HomePage() {
       </section>
 
       {/* 3. New Season Arrivals */}
-      <section className="py-12 sm:py-16 bg-[var(--bg-secondary)]/45 border-y border-[var(--border-subtle)]">
+      <section className="py-6 sm:py-16 bg-[var(--bg-secondary)]/45 border-y border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A46C] font-semibold">
+          <div className="flex items-end justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#C6A46C] font-semibold">
                 Curated Selection
               </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold mt-1">
+              <h2 className="font-editorial text-[22px] sm:text-4xl font-semibold mt-0.5 sm:mt-1 leading-tight">
                 New Arrivals
               </h2>
             </div>
 
             <Link
               to="/shop"
-              className="text-xs uppercase tracking-[0.16em] font-semibold hover:text-[#C6A46C] inline-flex items-center gap-1 self-start sm:self-auto"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] font-semibold hover:text-[#C6A46C] inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               Browse Full Store <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-2 sm:pb-4 sm:mb-4">
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -363,14 +363,14 @@ export default function HomePage() {
       </section> */}
 
       {/* 7. Instagram Style Feed */}
-      <section className="py-12 sm:py-16 border-t border-[var(--border-subtle)] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A46C] font-semibold inline-flex items-center gap-1.5">
-              <Instagram className="w-3.5 h-3.5" />@
+      <section className="py-6 sm:py-16 border-t border-[var(--border-subtle)] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-end justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#C6A46C] font-semibold inline-flex items-center gap-1.5">
+              <Instagram className="w-3.5 h-3.5 shrink-0" />@
               {storeSettings.instagramHandle}
             </p>
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold mt-1">
+            <h2 className="font-editorial text-[20px] sm:text-3xl font-semibold mt-0.5 sm:mt-1 leading-tight">
               Check Out Our Instagram
             </h2>
           </div>
@@ -378,7 +378,7 @@ export default function HomePage() {
             href={`https://instagram.com/${storeSettings.instagramHandle}`}
             target="_blank"
             rel="noreferrer"
-            className="text-xs uppercase tracking-[0.16em] font-semibold hover:text-[#C6A46C] inline-flex items-center gap-1"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] font-semibold hover:text-[#C6A46C] inline-flex items-center gap-1 whitespace-nowrap shrink-0"
           >
             Follow <ArrowRight className="w-3.5 h-3.5" />
           </a>

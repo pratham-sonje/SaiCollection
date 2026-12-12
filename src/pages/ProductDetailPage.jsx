@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   Check,
@@ -13,40 +13,66 @@ import {
   ShoppingBag,
   Truck,
   X,
-} from 'lucide-react';
-import { formatPrice } from '../config/brand';
-import { useStore } from '../context/StoreContext';
-import { apiRequest } from '../services/api';
-import { assetUrl } from '../utils/assetUrl';
-import { normalizeProduct } from '../utils/normalizeProduct';
-import { buildSingleProductWhatsAppUrl } from '../utils/whatsapp';
-import ProductCard from '../components/ProductCard';
+} from "lucide-react";
+import { formatPrice } from "../config/brand";
+import { useStore } from "../context/StoreContext";
+import { apiRequest } from "../services/api";
+import { assetUrl } from "../utils/assetUrl";
+import { normalizeProduct } from "../utils/normalizeProduct";
+import { buildSingleProductWhatsAppUrl } from "../utils/whatsapp";
+import ProductCard from "../components/ProductCard";
 
 const SIZE_CHART = [
-  { size: 'S', chest: '38"', shoulder: '17"', length: '28"', waist: '28–30"' },
-  { size: 'M', chest: '40"', shoulder: '17.8"', length: '28.8"', waist: '32"' },
-  { size: 'L', chest: '42"', shoulder: '18.5"', length: '29.5"', waist: '34"' },
-  { size: 'XL', chest: '44"', shoulder: '19.3"', length: '30.2"', waist: '36"' },
-  { size: 'XXL', chest: '46"', shoulder: '20"', length: '31"', waist: '38"' },
-  { size: '3XL', chest: '48"', shoulder: '20.8"', length: '31.5"', waist: '40–42"' },
-  { size: '4XL', chest: '50"', shoulder: '21.5"', length: '32"', waist: '44"' },
-  { size: '5XL', chest: '52"', shoulder: '22.2"', length: '32.5"', waist: '46–48"' },
-  { size: '6XL', chest: '54"', shoulder: '23"', length: '33"', waist: '50"' },
+  { size: "S", chest: '38"', shoulder: '17"', length: '28"', waist: '28–30"' },
+  { size: "M", chest: '40"', shoulder: '17.8"', length: '28.8"', waist: '32"' },
+  { size: "L", chest: '42"', shoulder: '18.5"', length: '29.5"', waist: '34"' },
+  {
+    size: "XL",
+    chest: '44"',
+    shoulder: '19.3"',
+    length: '30.2"',
+    waist: '36"',
+  },
+  { size: "XXL", chest: '46"', shoulder: '20"', length: '31"', waist: '38"' },
+  {
+    size: "3XL",
+    chest: '48"',
+    shoulder: '20.8"',
+    length: '31.5"',
+    waist: '40–42"',
+  },
+  { size: "4XL", chest: '50"', shoulder: '21.5"', length: '32"', waist: '44"' },
+  {
+    size: "5XL",
+    chest: '52"',
+    shoulder: '22.2"',
+    length: '32.5"',
+    waist: '46–48"',
+  },
+  { size: "6XL", chest: '54"', shoulder: '23"', length: '33"', waist: '50"' },
 ];
 
 export default function ProductDetailPage() {
   const { id } = useParams();
-  const { products, storeSettings, addToCart, toggleWishlist, isInWishlist, showToast } =
-    useStore();
+  const {
+    products,
+    storeSettings,
+    addToCart,
+    toggleWishlist,
+    isInWishlist,
+    showToast,
+  } = useStore();
 
   const localMatch =
-    products.find((p) => p.id === id || p.slug === id || p.productCode === id) || products[0];
+    products.find(
+      (p) => p.id === id || p.slug === id || p.productCode === id,
+    ) || products[0];
 
   const [product, setProduct] = useState(localMatch);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50, active: false });
-  const [selectedSize, setSelectedSize] = useState('');
-  const [selectedColor, setSelectedColor] = useState('');
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
@@ -54,8 +80,8 @@ export default function ProductDetailPage() {
     let cancelled = false;
     setProduct(localMatch);
     setActiveImgIdx(0);
-    setSelectedSize(localMatch?.sizes?.[0] || '');
-    setSelectedColor(localMatch?.colors?.[0]?.name || '');
+    setSelectedSize(localMatch?.sizes?.[0] || "");
+    setSelectedColor(localMatch?.colors?.[0]?.name || "");
     setQuantity(1);
 
     if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
@@ -69,8 +95,8 @@ export default function ProductDetailPage() {
         if (!cancelled && res.product) {
           const norm = normalizeProduct(res.product);
           setProduct(norm);
-          setSelectedSize(norm.sizes?.[0] || '');
-          setSelectedColor(norm.colors?.[0]?.name || '');
+          setSelectedSize(norm.sizes?.[0] || "");
+          setSelectedColor(norm.colors?.[0]?.name || "");
         }
       })
       .catch(() => {
@@ -85,7 +111,9 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-4">
-        <h1 className="font-editorial text-4xl font-semibold">Product Not Found</h1>
+        <h1 className="font-editorial text-4xl font-semibold">
+          Product Not Found
+        </h1>
         <Link
           to="/shop"
           className="inline-block px-6 py-3 rounded-lg bg-[#111111] text-[#F7F6F2] text-xs uppercase tracking-widest"
@@ -114,15 +142,15 @@ export default function ProductDetailPage() {
 
   const handleWhatsAppOrder = () => {
     if (!available) {
-      showToast('This product is currently out of stock.', 'info');
+      showToast("This product is currently out of stock.", "info");
       return;
     }
     if (!selectedSize) {
-      showToast('Please select a size before ordering.', 'info');
+      showToast("Please select a size before ordering.", "info");
       return;
     }
     if (!quantity || quantity < 1) {
-      showToast('Please select a valid quantity.', 'info');
+      showToast("Please select a valid quantity.", "info");
       return;
     }
 
@@ -135,8 +163,8 @@ export default function ProductDetailPage() {
       whatsappNumber: storeSettings.whatsappNumber,
     });
 
-    window.open(url, '_blank', 'noopener,noreferrer');
-    showToast('Opening WhatsApp — our team will confirm availability shortly.');
+    window.open(url, "_blank", "noopener,noreferrer");
+    showToast("Opening WhatsApp — our team will confirm availability shortly.");
   };
 
   return (
@@ -159,8 +187,8 @@ export default function ProductDetailPage() {
                 onClick={() => setActiveImgIdx(idx)}
                 className={`w-20 h-24 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
                   activeImgIdx === idx
-                    ? 'border-[#C6A46C]'
-                    : 'border-transparent opacity-65 hover:opacity-100'
+                    ? "border-[#C6A46C]"
+                    : "border-transparent opacity-65 hover:opacity-100"
                 }`}
               >
                 <img
@@ -183,10 +211,10 @@ export default function ProductDetailPage() {
               style={
                 zoomPos.active
                   ? {
-                      transform: 'scale(1.6)',
+                      transform: "scale(1.6)",
                       transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
                     }
-                  : { transform: 'scale(1)' }
+                  : { transform: "scale(1)" }
               }
               className="w-full h-full object-contain transition-transform duration-200 ease-out"
             />
@@ -214,11 +242,11 @@ export default function ProductDetailPage() {
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                   available
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-red-500/15 text-red-600'
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                    : "bg-red-500/15 text-red-600"
                 }`}
               >
-                {available ? 'In Stock' : 'OUT OF STOCK'}
+                {available ? "In Stock" : "OUT OF STOCK"}
               </span>
             </div>
 
@@ -260,8 +288,8 @@ export default function ProductDetailPage() {
                     onClick={() => setSelectedColor(c.name)}
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform ${
                       selectedColor === c.name
-                        ? 'border-[#C6A46C] scale-110'
-                        : 'border-transparent ring-1 ring-black/20 dark:ring-white/25'
+                        ? "border-[#C6A46C] scale-110"
+                        : "border-transparent ring-1 ring-black/20 dark:ring-white/25"
                     }`}
                     style={{ backgroundColor: c.hex }}
                     title={c.name}
@@ -279,7 +307,10 @@ export default function ProductDetailPage() {
           <div>
             <div className="flex items-center justify-between mb-2">
               <p className="text-xs uppercase tracking-[0.18em]">
-                Select Size: <span className="font-semibold">{selectedSize || 'Required'}</span>
+                Select Size:{" "}
+                <span className="font-semibold">
+                  {selectedSize || "Required"}
+                </span>
               </p>
               <button
                 type="button"
@@ -298,8 +329,8 @@ export default function ProductDetailPage() {
                   onClick={() => setSelectedSize(sz)}
                   className={`min-w-[48px] h-10 px-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider border transition-all disabled:opacity-40 ${
                     selectedSize === sz
-                      ? 'bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] border-transparent'
-                      : 'border-[var(--border-subtle)] hover:border-[#C6A46C]'
+                      ? "bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] border-transparent"
+                      : "border-[var(--border-subtle)] hover:border-[#C6A46C]"
                   }`}
                 >
                   {sz}
@@ -313,7 +344,10 @@ export default function ProductDetailPage() {
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
               <span>Quantity</span>
               <span>
-                Total: <strong className="text-[var(--text-primary)]">{formatPrice(totalAmount)}</strong>
+                Total:{" "}
+                <strong className="text-[var(--text-primary)]">
+                  {formatPrice(totalAmount)}
+                </strong>
               </span>
             </div>
 
@@ -328,7 +362,9 @@ export default function ProductDetailPage() {
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-10 text-center text-sm font-semibold">{quantity}</span>
+                <span className="w-10 text-center text-sm font-semibold">
+                  {quantity}
+                </span>
                 <button
                   type="button"
                   disabled={!available}
@@ -345,7 +381,7 @@ export default function ProductDetailPage() {
                 disabled={!available}
                 onClick={() =>
                   addToCart(product, {
-                    size: selectedSize || product.sizes?.[0] || 'M',
+                    size: selectedSize || product.sizes?.[0] || "M",
                     color: selectedColor,
                     quantity,
                   })
@@ -353,7 +389,7 @@ export default function ProductDetailPage() {
                 className="flex-1 py-3.5 px-5 rounded-lg bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] text-xs uppercase tracking-[0.18em] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ShoppingBag className="w-4 h-4" />
-                {available ? 'Add to Bag' : 'Out of Stock'}
+                {available ? "Add to Bag" : "Out of Stock"}
               </button>
 
               <button
@@ -362,11 +398,13 @@ export default function ProductDetailPage() {
                 aria-label="Toggle wishlist"
                 className={`p-3.5 rounded-lg border transition-colors ${
                   wishlisted
-                    ? 'border-[#C6A46C] bg-[#C6A46C]/15 text-[#C6A46C]'
-                    : 'border-[var(--border-subtle)] hover:border-[#C6A46C]'
+                    ? "border-[#C6A46C] bg-[#C6A46C]/15 text-[#C6A46C]"
+                    : "border-[var(--border-subtle)] hover:border-[#C6A46C]"
                 }`}
               >
-                <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
+                <Heart
+                  className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`}
+                />
               </button>
             </div>
 
@@ -378,12 +416,12 @@ export default function ProductDetailPage() {
               className="w-full py-4 px-6 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs uppercase tracking-[0.2em] font-bold inline-flex items-center justify-center gap-2.5 shadow-sm transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
             >
               <MessageCircle className="w-4 h-4" />
-              {available ? 'ORDER ON WHATSAPP' : 'OUT OF STOCK — UNAVAILABLE'}
+              {available ? "ORDER ON WHATSAPP" : "OUT OF STOCK — UNAVAILABLE"}
             </button>
 
             <p className="text-[11px] text-center text-[var(--text-muted)]">
-              Clicking Order on WhatsApp sends your selected item details to our store owner for
-              confirmation and delivery coordination.
+              Clicking Order on WhatsApp sends your selected item details to our
+              store owner for confirmation and delivery coordination.
             </p>
           </div>
 
@@ -405,10 +443,10 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-[var(--text-muted)]">
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-[#C6A46C]" />
                 <span>Free delivery above ₹2,999</span>
-              </div>
+              </div> */}
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#C6A46C]" />
                 <span>7-day store exchange</span>
@@ -421,7 +459,9 @@ export default function ProductDetailPage() {
       {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section className="mt-16 pt-12 border-t border-[var(--border-subtle)]">
-          <h2 className="font-editorial text-3xl font-semibold mb-6">Related Menswear</h2>
+          <h2 className="font-editorial text-3xl font-semibold mb-6">
+            Related Menswear
+          </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             {relatedProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -452,7 +492,9 @@ export default function ProductDetailPage() {
                   <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A46C] font-semibold">
                     Sizing Reference
                   </p>
-                  <h3 className="font-editorial text-2xl font-semibold">Men’s Size Guide</h3>
+                  <h3 className="font-editorial text-2xl font-semibold">
+                    Men’s Size Guide
+                  </h3>
                 </div>
                 <button
                   type="button"
@@ -475,8 +517,13 @@ export default function ProductDetailPage() {
                   </thead>
                   <tbody>
                     {SIZE_CHART.map((row) => (
-                      <tr key={row.size} className="border-b border-[var(--border-subtle)]/50">
-                        <td className="py-2.5 pr-4 font-semibold text-[#C6A46C]">{row.size}</td>
+                      <tr
+                        key={row.size}
+                        className="border-b border-[var(--border-subtle)]/50"
+                      >
+                        <td className="py-2.5 pr-4 font-semibold text-[#C6A46C]">
+                          {row.size}
+                        </td>
                         <td className="py-2.5 pr-4">{row.chest}</td>
                         <td className="py-2.5 pr-4">{row.shoulder}</td>
                         <td className="py-2.5 pr-4">{row.length}</td>

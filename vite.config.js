@@ -5,6 +5,14 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: process.env.VITE_BASE_PATH || '/',
+  server: {
+    watch: {
+      ignored: [
+        '**/src/data/catalogSnapshot.json',
+        '**/public/images/catalog/**',
+      ],
+    },
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,

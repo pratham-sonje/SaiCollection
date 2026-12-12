@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T18:22:37.528Z",
+  "syncedAt": "2026-12-12T18:36:09.187Z",
   "categories": [
     {
       "_id": "6b1d87d2b41a3a40cf8a9404",
@@ -7,14 +7,6 @@
       "slug": "boxy-fit-shirts",
       "subtitle": "Boxy Fit Shirts",
       "image": "images/catalog/boxy-fit-shirts/prod-1797097424373-67595.jpeg",
-      "isActive": true
-    },
-    {
-      "_id": "6b16e40ad0330de196c38b9a",
-      "name": "Casual Shirts",
-      "slug": "casual-shirts",
-      "subtitle": "Linen & Everyday Weaves",
-      "image": "images/prod-linen-shirt.jpg",
       "isActive": true
     },
     {
@@ -128,7 +120,7 @@
     {
       "_id": "6b1d8802b41a3a40cf8a9415",
       "productCode": "PRODQ2K279",
-      "name": "Boxy FIt Shirt",
+      "name": "Boxy Fit Shirt",
       "slug": "boxy-fit-shirt-864",
       "description": "Boxy FIt Shirt — Premium Menswear",
       "category": {
@@ -304,55 +296,6 @@
       "isBestSeller": false,
       "isTrending": false,
       "popularity": 50
-    },
-    {
-      "_id": "6b16e40a95a8463a2599eb6c",
-      "productCode": "PROD002",
-      "name": "Sand Pure Linen Casual Shirt",
-      "slug": "sand-pure-linen-casual-shirt",
-      "description": "Enzyme-washed pure flax linen shirt that stays cool and airy throughout warm afternoons.",
-      "category": {
-        "_id": "6b16e40ad0330de196c38b9a",
-        "name": "Casual Shirts",
-        "slug": "casual-shirts"
-      },
-      "categoryName": "Casual Shirts",
-      "originalPrice": 2799,
-      "discountPrice": 2199,
-      "discountPercentage": 21,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL"
-      ],
-      "colors": [
-        {
-          "name": "Warm Sand",
-          "hex": "#D4C3AA"
-        },
-        {
-          "name": "Sage Olive",
-          "hex": "#5D6654"
-        }
-      ],
-      "images": [
-        {
-          "url": "images/prod-linen-shirt.jpg",
-          "publicId": "",
-          "isMain": true
-        }
-      ],
-      "fabric": "Premium Combed Cotton Blend",
-      "fit": "Tailored Fit",
-      "care": "Gentle wash or dry clean.",
-      "isAvailable": true,
-      "isActive": true,
-      "isNewArrival": false,
-      "isBestSeller": true,
-      "isTrending": false,
-      "popularity": 91
     }
   ],
   "settings": {

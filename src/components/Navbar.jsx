@@ -51,13 +51,13 @@ export default function Navbar() {
             : "border-[var(--border-subtle)]/50"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
           {/* Left: Mobile Menu + Brand Logo */}
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1 sm:gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 -ml-1 sm:-ml-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
               aria-label="Open navigation menu"
             >
               <Menu className="w-5 h-5" />
@@ -65,10 +65,10 @@ export default function Navbar() {
 
             <Link
               to="/"
-              className="flex flex-col leading-none truncate"
+              className="flex flex-col leading-none min-w-0"
               aria-label={BRAND_CONFIG.brandName}
             >
-              <span className="font-editorial text-xl sm:text-2xl font-semibold tracking-[0.12em] uppercase truncate">
+              <span className="font-editorial text-[15px] sm:text-2xl font-semibold tracking-[0.06em] sm:tracking-[0.12em] uppercase whitespace-nowrap">
                 {BRAND_CONFIG.brandName}
               </span>
               <span className="hidden sm:block text-[9px] tracking-[0.28em] uppercase text-[#C6A46C] mt-0.5">
@@ -102,11 +102,11 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Search, Theme, Wishlist, Cart */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="p-1.5 sm:p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               aria-label="Search products"
             >
               <Search className="w-[18px] h-[18px]" />
@@ -115,7 +115,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="p-1.5 sm:p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               aria-label={
                 isDark ? "Switch to light mode" : "Switch to dark mode"
               }
@@ -129,7 +129,7 @@ export default function Navbar() {
 
             <Link
               to="/wishlist"
-              className="relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="relative p-1.5 sm:p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               aria-label="Wishlist"
             >
               <Heart className="w-[18px] h-[18px]" />
@@ -142,7 +142,7 @@ export default function Navbar() {
 
             <Link
               to="/cart"
-              className="relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="relative p-1.5 sm:p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               aria-label="Shopping Bag"
             >
               <ShoppingBag className="w-[18px] h-[18px]" />
