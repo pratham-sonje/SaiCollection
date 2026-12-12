@@ -2,9 +2,14 @@ import { Link } from 'react-router-dom';
 import { Instagram, Lock, MapPin, MessageCircle, Phone, ArrowUpRight } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 import { useStore } from '../context/StoreContext';
+import { buildGeneralWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Footer() {
   const { storeSettings } = useStore();
+  const generalWhatsAppUrl = buildGeneralWhatsAppUrl({
+    whatsappNumber: storeSettings.whatsappNumber,
+    brandName: storeSettings.brandName,
+  });
 
   return (
     <footer className="bg-[#111111] text-[#F7F6F2] border-t border-[#C6A46C]/20">
@@ -33,7 +38,7 @@ export default function Footer() {
                 <Instagram className="w-3.5 h-3.5" />@{storeSettings.instagramHandle}
               </a>
               <a
-                href={`https://wa.me/${storeSettings.whatsappNumber}`}
+                href={generalWhatsAppUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/15 hover:border-emerald-400 hover:text-emerald-400 text-xs transition-colors"
@@ -138,7 +143,7 @@ export default function Footer() {
               <p className="flex items-center gap-2.5">
                 <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                 <a
-                  href={`https://wa.me/${storeSettings.whatsappNumber}`}
+                  href={generalWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-emerald-400 inline-flex items-center gap-1"

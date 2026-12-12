@@ -1,55 +1,55 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { formatPrice } from '../config/brand';
-import { useStore } from '../context/StoreContext';
-import ProductCard from '../components/ProductCard';
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { formatPrice } from "../config/brand";
+import { useStore } from "../context/StoreContext";
+import ProductCard from "../components/ProductCard";
 
 const SIZES = [
-  'S',
-  'M',
-  'L',
-  'XL',
-  'XXL',
-  '3XL',
-  '4XL',
-  '5XL',
-  '6XL',
-  '28',
-  '30',
-  '32',
-  '34',
-  '36',
-  '38',
-  '40',
-  '42',
-  '44',
-  '46',
-  '48',
-  '50',
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "3XL",
+  "4XL",
+  "5XL",
+  "6XL",
+  "28",
+  "30",
+  "32",
+  "34",
+  "36",
+  "38",
+  "40",
+  "42",
+  "44",
+  "46",
+  "48",
+  "50",
 ];
 
 export default function ShopPage() {
   const { products, categories } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState(
-    searchParams.get('category') || 'all'
+    searchParams.get("category") || "all",
   );
-  const [selectedSize, setSelectedSize] = useState('All');
-  const [selectedColor, setSelectedColor] = useState('All');
+  const [selectedSize, setSelectedSize] = useState("All");
+  const [selectedColor, setSelectedColor] = useState("All");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [onlyNewArrivals, setOnlyNewArrivals] = useState(false);
   const [onlyDiscounted, setOnlyDiscounted] = useState(false);
   const [maxPrice, setMaxPrice] = useState(12000);
-  const [sortBy, setSortBy] = useState(searchParams.get('sort') || 'newest');
-  const [searchText, setSearchText] = useState(searchParams.get('q') || '');
+  const [sortBy, setSortBy] = useState(searchParams.get("sort") || "newest");
+  const [searchText, setSearchText] = useState(searchParams.get("q") || "");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
-    const cat = searchParams.get('category');
-    const q = searchParams.get('q');
-    const sort = searchParams.get('sort');
+    const cat = searchParams.get("category");
+    const q = searchParams.get("q");
+    const sort = searchParams.get("sort");
     if (cat) setSelectedCategory(cat);
     if (q !== null) setSearchText(q);
     if (sort) setSortBy(sort);
@@ -69,10 +69,13 @@ export default function ShopPage() {
     let list = products.filter((p) => {
       if (p.isActive === false) return false;
 
-      if (selectedCategory !== 'all') {
-        if (selectedCategory === 'new-arrivals') {
+      if (selectedCategory !== "all") {
+        if (selectedCategory === "new-arrivals") {
           if (!p.isNewArrival) return false;
-        } else if (p.category !== selectedCategory && p.categorySlug !== selectedCategory) {
+        } else if (
+          p.category !== selectedCategory &&
+          p.categorySlug !== selectedCategory
+        ) {
           return false;
         }
       }
@@ -80,8 +83,12 @@ export default function ShopPage() {
       if (onlyAvailable && !p.isAvailable) return false;
       if (onlyNewArrivals && !p.isNewArrival) return false;
       if (onlyDiscounted && !(p.discountPercentage > 0)) return false;
-      if (selectedSize !== 'All' && !p.sizes.includes(selectedSize)) return false;
-      if (selectedColor !== 'All' && !p.colors?.some((c) => c.name === selectedColor)) {
+      if (selectedSize !== "All" && !p.sizes.includes(selectedSize))
+        return false;
+      if (
+        selectedColor !== "All" &&
+        !p.colors?.some((c) => c.name === selectedColor)
+      ) {
         return false;
       }
       if (p.discountPrice > maxPrice) return false;
@@ -91,21 +98,23 @@ export default function ShopPage() {
         const match =
           p.name.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
-          (p.categoryName || '').toLowerCase().includes(q) ||
-          (p.productCode || '').toLowerCase().includes(q);
+          (p.categoryName || "").toLowerCase().includes(q) ||
+          (p.productCode || "").toLowerCase().includes(q);
         if (!match) return false;
       }
       return true;
     });
 
-    if (sortBy === 'price-asc') {
+    if (sortBy === "price-asc") {
       list = [...list].sort((a, b) => a.discountPrice - b.discountPrice);
-    } else if (sortBy === 'price-desc') {
+    } else if (sortBy === "price-desc") {
       list = [...list].sort((a, b) => b.discountPrice - a.discountPrice);
-    } else if (sortBy === 'popularity') {
+    } else if (sortBy === "popularity") {
       list = [...list].sort((a, b) => b.popularity - a.popularity);
     } else {
-      list = [...list].sort((a, b) => Number(b.isNewArrival) - Number(a.isNewArrival));
+      list = [...list].sort(
+        (a, b) => Number(b.isNewArrival) - Number(a.isNewArrival),
+      );
     }
 
     return list;
@@ -123,22 +132,24 @@ export default function ShopPage() {
   ]);
 
   const resetFilters = () => {
-    setSelectedCategory('all');
-    setSelectedSize('All');
-    setSelectedColor('All');
+    setSelectedCategory("all");
+    setSelectedSize("All");
+    setSelectedColor("All");
     setOnlyAvailable(false);
     setOnlyNewArrivals(false);
     setOnlyDiscounted(false);
     setMaxPrice(12000);
-    setSortBy('newest');
-    setSearchText('');
+    setSortBy("newest");
+    setSearchText("");
     setSearchParams({});
   };
 
   const FiltersContent = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-xs uppercase tracking-[0.2em] font-semibold mb-3">Categories</h3>
+        <h3 className="text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+          Categories
+        </h3>
         <div className="space-y-1 max-h-64 overflow-y-auto pr-1">
           {categories.map((cat) => (
             <button
@@ -147,8 +158,8 @@ export default function ShopPage() {
               onClick={() => setSelectedCategory(cat.slug || cat.id)}
               className={`w-full text-left px-3 py-2 rounded-lg text-xs tracking-wide transition-colors ${
                 selectedCategory === (cat.slug || cat.id)
-                  ? 'bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] font-semibold'
-                  : 'hover:bg-[var(--bg-secondary)]'
+                  ? "bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] font-semibold"
+                  : "hover:bg-[var(--bg-secondary)]"
               }`}
             >
               {cat.name}
@@ -158,7 +169,7 @@ export default function ShopPage() {
       </div>
 
       {/* Quick Toggles */}
-      <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
+      {/* <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
         <label className="flex items-center justify-between text-xs cursor-pointer">
           <span>In Stock Only</span>
           <input
@@ -186,10 +197,10 @@ export default function ShopPage() {
             className="accent-[#C6A46C] w-4 h-4"
           />
         </label>
-      </div>
+      </div> */}
 
       {/* Price Slider */}
-      <div>
+      {/* <div>
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-xs uppercase tracking-[0.2em] font-semibold">Max Price</h3>
           <span className="text-xs font-semibold text-[#C6A46C]">
@@ -205,21 +216,23 @@ export default function ShopPage() {
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="w-full accent-[#C6A46C] cursor-pointer"
         />
-      </div>
+      </div> */}
 
       {/* Size Filter */}
       <div>
-        <h3 className="text-xs uppercase tracking-[0.2em] font-semibold mb-3">Size</h3>
+        <h3 className="text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+          Size
+        </h3>
         <div className="flex flex-wrap gap-1.5">
-          {['All', ...SIZES].map((sz) => (
+          {["All", ...SIZES].map((sz) => (
             <button
               key={sz}
               type="button"
               onClick={() => setSelectedSize(sz)}
               className={`min-w-[38px] h-8 px-2.5 rounded-lg text-xs font-semibold border transition-colors ${
                 selectedSize === sz
-                  ? 'bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] border-transparent'
-                  : 'border-[var(--border-subtle)] hover:border-[#C6A46C]'
+                  ? "bg-[#111111] text-[#F7F6F2] dark:bg-[#C6A46C] dark:text-[#111111] border-transparent"
+                  : "border-[var(--border-subtle)] hover:border-[#C6A46C]"
               }`}
             >
               {sz}
@@ -231,15 +244,17 @@ export default function ShopPage() {
       {/* Color Filter */}
       {uniqueColors.length > 0 && (
         <div>
-          <h3 className="text-xs uppercase tracking-[0.2em] font-semibold mb-3">Color</h3>
+          <h3 className="text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+            Color
+          </h3>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setSelectedColor('All')}
+              onClick={() => setSelectedColor("All")}
               className={`px-3 py-1 rounded-full text-[11px] border ${
-                selectedColor === 'All'
-                  ? 'border-[#C6A46C] text-[#C6A46C] font-semibold'
-                  : 'border-[var(--border-subtle)]'
+                selectedColor === "All"
+                  ? "border-[#C6A46C] text-[#C6A46C] font-semibold"
+                  : "border-[var(--border-subtle)]"
               }`}
             >
               All
@@ -252,8 +267,8 @@ export default function ShopPage() {
                 title={c.name}
                 className={`w-6 h-6 rounded-full border-2 transition-transform ${
                   selectedColor === c.name
-                    ? 'border-[#C6A46C] scale-125'
-                    : 'border-transparent ring-1 ring-black/20 dark:ring-white/25'
+                    ? "border-[#C6A46C] scale-125"
+                    : "border-transparent ring-1 ring-black/20 dark:ring-white/25"
                 }`}
                 style={{ backgroundColor: c.hex }}
               />
@@ -284,8 +299,8 @@ export default function ShopPage() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 sm:w-64">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <div className="relative w-full sm:w-64">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -296,26 +311,28 @@ export default function ShopPage() {
             />
           </div>
 
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            aria-label="Sort products"
-            className="px-4 py-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-[#C6A46C]"
-          >
-            <option value="newest">Sort: Newest</option>
-            <option value="popularity">Sort: Popularity</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort products"
+              className="w-full sm:w-auto px-3.5 sm:px-4 py-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-[#C6A46C]"
+            >
+              {/* <option value="newest">Sort: Newest</option>
+              <option value="popularity">Sort: Popularity</option> */}
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
 
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[var(--border-subtle)] text-xs uppercase tracking-[0.16em] font-semibold"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            Filters
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen(true)}
+              className="lg:hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[var(--border-subtle)] text-xs uppercase tracking-[0.16em] font-semibold"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              Filters
+            </button>
+          </div>
         </div>
       </div>
 
@@ -328,13 +345,15 @@ export default function ShopPage() {
 
         <div className="lg:col-span-9">
           <p className="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)] mb-5">
-            Showing {filteredProducts.length}{' '}
-            {filteredProducts.length === 1 ? 'product' : 'products'}
+            Showing {filteredProducts.length}{" "}
+            {filteredProducts.length === 1 ? "product" : "products"}
           </p>
 
           {filteredProducts.length === 0 ? (
             <div className="py-16 text-center rounded-2xl border border-dashed border-[var(--border-subtle)] space-y-4">
-              <p className="font-editorial text-3xl">No matching products found</p>
+              <p className="font-editorial text-3xl">
+                No matching products found
+              </p>
               <button
                 type="button"
                 onClick={resetFilters}
@@ -364,14 +383,16 @@ export default function ShopPage() {
               className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             />
             <motion.aside
-              initial={{ x: '100%' }}
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.25 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.25 }}
               className="fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-[var(--bg-primary)] p-6 overflow-y-auto shadow-2xl"
             >
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--border-subtle)]">
-                <h2 className="font-editorial text-2xl font-semibold">Filters</h2>
+                <h2 className="font-editorial text-2xl font-semibold">
+                  Filters
+                </h2>
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(false)}

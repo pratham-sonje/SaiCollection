@@ -10,9 +10,10 @@ import {
 import { BRAND_CONFIG } from "../config/brand";
 import { useStore } from "../context/StoreContext";
 import StoreLocationMap from "../components/StoreLocationMap";
+import { buildGeneralWhatsAppUrl } from "../utils/whatsapp";
 
 export default function ContactPage() {
-  const { showToast } = useStore();
+  const { showToast, storeSettings } = useStore();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -91,12 +92,15 @@ export default function ContactPage() {
                   WhatsApp Styling
                 </h2>
                 <a
-                  href={BRAND_CONFIG.whatsappUrl}
+                  href={buildGeneralWhatsAppUrl({
+                    whatsappNumber: storeSettings.whatsappNumber,
+                    brandName: storeSettings.brandName,
+                  })}
                   target="_blank"
                   rel="noreferrer"
                   className="text-sm text-[#C6A46C] hover:underline mt-1 block"
                 >
-                  +91 {BRAND_CONFIG.whatsappNumber} — Chat Now
+                  +{String(storeSettings.whatsappNumber || BRAND_CONFIG.whatsappNumber).replace(/^91(\d{10})$/, '91 $1')} — Chat Now
                 </a>
               </div>
             </div>

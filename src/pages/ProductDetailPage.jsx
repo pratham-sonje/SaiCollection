@@ -235,12 +235,12 @@ export default function ProductDetailPage() {
         {/* Product Details & WhatsApp Ordering */}
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center justify-between gap-3">
               <p className="text-xs uppercase tracking-[0.2em] text-[#C6A46C] font-semibold">
-                {product.categoryName} • ID: {product.productCode}
+                {product.categoryName}
               </p>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                   available
                     ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
                     : "bg-red-500/15 text-red-600"

@@ -1,6 +1,7 @@
 import { Clock, ExternalLink, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 import { useStore } from '../context/StoreContext';
+import { buildGeneralWhatsAppUrl } from '../utils/whatsapp';
 
 export default function StoreLocationMap() {
   const { storeSettings } = useStore();
@@ -64,7 +65,10 @@ export default function StoreLocationMap() {
                     +91 {storeSettings.callNumber}
                   </a>
                   <a
-                    href={`https://wa.me/${storeSettings.whatsappNumber}`}
+                    href={buildGeneralWhatsAppUrl({
+                      whatsappNumber: storeSettings.whatsappNumber,
+                      brandName: storeSettings.brandName,
+                    })}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400 hover:underline"

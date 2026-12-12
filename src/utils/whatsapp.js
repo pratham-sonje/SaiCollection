@@ -31,6 +31,22 @@ export function formatWhatsAppDigits(rawPhone) {
   return digits || '918483057180';
 }
 
+export function buildGeneralWhatsAppUrl({
+  whatsappNumber,
+  brandName = BRAND_CONFIG.brandName,
+} = {}) {
+  const digits = formatWhatsAppDigits(whatsappNumber);
+  const lines = [
+    `Hello ${brandName}!`,
+    '',
+    'I visited your website and would like to know more about your menswear collection and place an order.',
+    'Please share availability and details.',
+    '',
+    'Thank you!',
+  ];
+  return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 export function buildSingleProductWhatsAppUrl({
   product,
   selectedSize,
@@ -54,7 +70,6 @@ export function buildSingleProductWhatsAppUrl({
     'Hello! I want to order the following product.',
     '',
     `Product Name: ${product.name}`,
-    `Product ID: ${product.productCode || product.id}`,
     `Category: ${product.categoryName || product.style || 'Menswear'}`,
     `Selected Size: ${selectedSize}`,
   ];
