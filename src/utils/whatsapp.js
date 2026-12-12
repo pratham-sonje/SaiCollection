@@ -31,6 +31,11 @@ export function formatWhatsAppDigits(rawPhone) {
   return digits || '918483057180';
 }
 
+function waItalic(value) {
+  const str = String(value ?? '').trim();
+  return str ? `_${str}_` : '';
+}
+
 export function buildGeneralWhatsAppUrl({
   whatsappNumber,
   brandName = BRAND_CONFIG.brandName,
@@ -69,28 +74,28 @@ export function buildSingleProductWhatsAppUrl({
   const lines = [
     'Hello! I want to order the following product.',
     '',
-    `Product Name: ${product.name}`,
-    `Category: ${product.categoryName || product.style || 'Menswear'}`,
-    `Selected Size: ${selectedSize}`,
+    `*Product Name:* ${waItalic(product.name)}`,
+    `*Category:* ${waItalic(product.categoryName || product.style || 'Menswear')}`,
+    `*Selected Size:* ${waItalic(selectedSize)}`,
   ];
 
   if (selectedColor) {
-    lines.push(`Color: ${selectedColor}`);
+    lines.push(`*Color:* ${waItalic(selectedColor)}`);
   }
 
   lines.push(
-    `Quantity: ${quantity}`,
+    `*Quantity:* ${waItalic(quantity)}`,
     '',
-    `Original Price: ${formatPrice(unitOriginal)}`,
-    `Discount: ${discountPct}%`,
-    `Final Price: ${formatPrice(unitFinal)}`,
-    `Total Amount: ${formatPrice(totalAmount)}`,
+    `*Original Price:* ${waItalic(formatPrice(unitOriginal))}`,
+    `*Discount:* ${waItalic(`${discountPct}%`)}`,
+    `*Final Price:* ${waItalic(formatPrice(unitFinal))}`,
+    `*Total Amount:* ${waItalic(formatPrice(totalAmount))}`,
     '',
-    `Product Link: ${productUrl}`
+    `*Product Link:* ${productUrl}`
   );
 
   if (productImageUrl) {
-    lines.push(`Product Image: ${productImageUrl}`);
+    lines.push(`*Product Image:* ${productImageUrl}`);
   }
 
   lines.push(
@@ -111,23 +116,23 @@ export function buildCartWhatsAppUrl({ cart, grandTotal, whatsappNumber }) {
     const unitPrice = Number(item.price);
     const lineTotal = unitPrice * item.quantity;
     const itemImageUrl = resolveWhatsAppImageUrl(item.image || item.images?.[0]);
-    lines.push(`${index + 1}. ${item.name}`);
-    lines.push(`   Size: ${item.size}`);
+    lines.push(`${index + 1}. *${item.name}*`);
+    lines.push(`   *Size:* ${waItalic(item.size)}`);
     if (item.color) {
-      lines.push(`   Color: ${item.color}`);
+      lines.push(`   *Color:* ${waItalic(item.color)}`);
     }
-    lines.push(`   Quantity: ${item.quantity}`);
-    lines.push(`   Price: ${formatPrice(unitPrice)} each`);
+    lines.push(`   *Quantity:* ${waItalic(item.quantity)}`);
+    lines.push(`   *Price:* ${waItalic(`${formatPrice(unitPrice)} each`)}`);
     if (item.quantity > 1) {
-      lines.push(`   Total: ${formatPrice(lineTotal)}`);
+      lines.push(`   *Total:* ${waItalic(formatPrice(lineTotal))}`);
     }
     if (itemImageUrl) {
-      lines.push(`   Image: ${itemImageUrl}`);
+      lines.push(`   *Image:* ${itemImageUrl}`);
     }
     lines.push('');
   });
 
-  lines.push(`Grand Total: ${formatPrice(grandTotal)}`);
+  lines.push(`*Grand Total:* ${waItalic(formatPrice(grandTotal))}`);
   lines.push('');
   lines.push('Please confirm my order and delivery details.');
   lines.push('');
